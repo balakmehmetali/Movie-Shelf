@@ -1,0 +1,74 @@
+@model IEnumerable<MovieArchive.Models.Movie>
+
+@{
+    ViewData["Title"] = "Filmler";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Film Arşivi</h2>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Yeni Film Ekle
+        </a>
+    </div>
+
+    <form asp-controller="Movies" asp-action="Index" method="get" class="mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Türe Göre Filtrele</label>
+                <select name="movieGenre" asp-items="ViewBag.Genres" class="form-select">
+                    <option value="">Tümü</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Film Adına Göre Ara</label>
+                <input type="text" name="SearchString" value="@ViewBag.CurrentFilter" class="form-control" placeholder="Film adı girin..." />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-secondary w-100">Filtrele</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(item.PosterImagePath))
+                    {
+                        <img src="@item.PosterImagePath" class="card-img-top" alt="@item.Title" style="height: 300px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 300px;">
+                            <span class="text-muted">Afiş Yok</span>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Title</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">@item.Genre</h6>
+                        <p class="card-text mb-1">
+                            <small><strong>Yönetmen:</strong> @item.Director</small><br />
+                            <small><strong>Yıl:</strong> @item.ReleaseYear</small>
+                        </p>
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-warning text-dark me-2">⭐ @item.Rating</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-top-0 d-flex justify-content-between">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Düzenle</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center mt-4">
+            Henüz hiç film bulunmamaktadır.
+        </div>
+    }
+</div>

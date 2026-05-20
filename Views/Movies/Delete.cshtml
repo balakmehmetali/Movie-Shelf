@@ -1,0 +1,49 @@
+@model MovieArchive.Models.Movie
+
+@{
+    ViewData["Title"] = "Silmeyi Onayla";
+}
+
+<div class="container mt-4">
+    <div class="alert alert-danger" role="alert">
+        <h4 class="alert-heading">Silmek istediğinize emin misiniz?</h4>
+        <p>Bu işlem geri alınamaz.</p>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="row g-0">
+            @if (!string.IsNullOrEmpty(Model.PosterImagePath))
+            {
+                <div class="col-md-4">
+                    <img src="@Model.PosterImagePath" class="img-fluid rounded-start h-100 object-fit-cover" alt="@Model.Title">
+                </div>
+            }
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h5 class="card-title">@Model.Title</h5>
+                    <dl class="row mt-3">
+                        <dt class="col-sm-3">Tür:</dt>
+                        <dd class="col-sm-9">@Model.Genre</dd>
+
+                        <dt class="col-sm-3">Yönetmen:</dt>
+                        <dd class="col-sm-9">@Model.Director</dd>
+
+                        <dt class="col-sm-3">Yayın Yılı:</dt>
+                        <dd class="col-sm-9">@Model.ReleaseYear</dd>
+
+                        <dt class="col-sm-3">Puan:</dt>
+                        <dd class="col-sm-9">@Model.Rating</dd>
+                    </dl>
+                    
+                    <form asp-action="Delete" class="mt-4">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-flex gap-2">
+                            <a asp-action="Index" class="btn btn-secondary">İptal, Listeye Dön</a>
+                            <button type="submit" class="btn btn-danger">Evet, Filmi Sil</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
